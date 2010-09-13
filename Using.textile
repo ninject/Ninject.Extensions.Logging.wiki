@@ -21,7 +21,9 @@ When using the logging extension, you can have the logger injected in a number o
 
 In order to setup logging, you just need to declare the logger in your class according to how you want it injected, and make sure you have the kernel load a new Log4netModule or NLogModule before requesting the type instance.
 
-</code></pre>
+
+<code><pre>
+
     public abstract class CommonTests : ILoggingTestContext
     {
         [Fact]
