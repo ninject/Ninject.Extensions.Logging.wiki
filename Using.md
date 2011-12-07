@@ -24,7 +24,7 @@ ILogger logger = loggerFactory.GetLogger( MethodBase.GetCurrentMethod().Declarin
 ILogger logger = loggerFactory.GetLogger( GetType() );
 </code></pre>
 
-In order to setup logging, you just need to declare the logger in your class according to how you want it injected, and make sure you have the kernel load a new Log4netModule or NLogModule before requesting the type instance.
+In order to setup logging, you just need to declare the logger in your class according to how you want it injected, and make sure you have the kernel load a new Log4NetModule or NLogModule before requesting the type instance.
 
 <pre><code>
 
@@ -67,7 +67,7 @@ In order to setup logging, you just need to declare the logger in your class acc
         protected virtual IKernel CreateKernel()
         {
             var settings = CreateSettings();
-            return new StandardKernel( settings, new Log4netModule(), TestModule );
+            return new StandardKernel( settings, new Log4NetModule(), TestModule );
         }
 
         protected virtual INinjectSettings CreateSettings()
