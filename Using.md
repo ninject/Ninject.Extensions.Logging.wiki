@@ -1,5 +1,6 @@
 When using the logging extension, you can have the logger injected in a number of ways
-# Injected through the contructor<pre><code>
+# Injected through the contructor
+<pre class="syntax brush-csharp">
     public class CtorPropertyLoggerClass
     {
         public CtorPropertyLoggerClass( ILogger logger )
@@ -9,25 +10,28 @@ When using the logging extension, you can have the logger injected in a number o
 
         public ILogger Logger { get; private set; }
     }
-</code></pre>
-# Injected into a property<pre><code>
+</pre>
+
+# Injected into a property
+<pre class="syntax brush-csharp">
     public class PublicPropertyLoggerClass
     {
         [Inject]
         public ILogger Logger { get; set; }
     }
-</code></pre>
-# Request a logger yourself<pre><code>
+</pre>
+
+# Request a logger yourself
+<pre class="syntax brush-csharp">
 ILoggerFactory loggerFactory = kernel.Get<ILoggerFactory>();
 ILogger logger = loggerFactory.GetCurrentClassLogger();
 ILogger logger = loggerFactory.GetLogger( MethodBase.GetCurrentMethod().DeclaringType );
 ILogger logger = loggerFactory.GetLogger( GetType() );
-</code></pre>
+</pre>
 
 In order to setup logging, you just need to declare the logger in your class according to how you want it injected, and make sure you have the kernel load a new Log4NetModule or NLogModule before requesting the type instance.
 
-<pre><code>
-
+<pre class="syntax brush-csharp">
     public abstract class CommonTests : ILoggingTestContext
     {
         [Fact]
@@ -80,4 +84,4 @@ In order to setup logging, you just need to declare the logger in your class acc
         public abstract INinjectModule TestModule { get; }
         public abstract Type LoggerType { get; }
     }
-</code></pre>
+</pre>
