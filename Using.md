@@ -1,5 +1,5 @@
 When using the logging extension, you can have the logger injected in a number of ways
-# Injected through the contructor
+# Injected through the constructor
 <pre class="syntax brush-csharp">
     public class CtorPropertyLoggerClass
     {
