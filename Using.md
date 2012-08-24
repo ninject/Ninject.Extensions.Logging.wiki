@@ -23,7 +23,7 @@ When using the logging extension, you can have the logger injected in a number o
 
 # Request a logger yourself
 <pre class="syntax brush-csharp">
-ILoggerFactory loggerFactory = kernel.Get<ILoggerFactory>();
+ILoggerFactory loggerFactory = kernel.Get&lt;ILoggerFactory&gt;();
 ILogger logger = loggerFactory.GetCurrentClassLogger();
 ILogger logger = loggerFactory.GetLogger( MethodBase.GetCurrentMethod().DeclaringType );
 ILogger logger = loggerFactory.GetLogger( GetType() );
@@ -39,7 +39,7 @@ In order to setup logging, you just need to declare the logger in your class acc
         {
             using ( var kernel = CreateKernel() )
             {
-                var loggerClass = kernel.Get<PublicPropertyLoggerClass>();
+                var loggerClass = kernel.Get&lt;PublicPropertyLoggerClass&gt;();
                 Assert.NotNull( loggerClass.Logger );
                 Assert.Equal( typeof (PublicPropertyLoggerClass), loggerClass.Logger.Type );
                 Assert.Equal( LoggerType, loggerClass.Logger.GetType() );
@@ -51,7 +51,7 @@ In order to setup logging, you just need to declare the logger in your class acc
         {
             using ( var kernel = CreateKernel() )
             {
-                var loggerClass = kernel.Get<NonPublicPropertyLoggerClass>();
+                var loggerClass = kernel.Get&lt;NonPublicPropertyLoggerClass&gt;();
                 Assert.Null( loggerClass.Logger );
             }
         }
@@ -61,7 +61,7 @@ In order to setup logging, you just need to declare the logger in your class acc
         {
             using ( var kernel = CreateKernel() )
             {
-                var loggerClass = kernel.Get<CtorPropertyLoggerClass>();
+                var loggerClass = kernel.Get&lt;CtorPropertyLoggerClass&gt;();
                 Assert.NotNull( loggerClass.Logger );
                 Assert.Equal( typeof (CtorPropertyLoggerClass), loggerClass.Logger.Type );
                 Assert.Equal( LoggerType, loggerClass.Logger.GetType() );
