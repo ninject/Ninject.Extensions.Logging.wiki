@@ -9,3 +9,6 @@ Currently, only two logging frameworks are supported:
 ## Binaries
 * Current release: [http://code.google.com/p/ninject2/downloads/list?q=Ninject.Extensions.Logging](http://code.google.com/p/ninject2/downloads/list?q=Ninject.Extensions.Logging)
 * Latest build: http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt266&buildId=lastSuccessful&tab=artifacts
+
+## Documentation
+https://github.com/ninject/ninject.extensions.logging/wiki/Using
