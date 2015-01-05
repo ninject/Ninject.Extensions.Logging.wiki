@@ -1,5 +1,5 @@
 ## Introduction
-Ninject.Extensions.Logging is a Ninject 2.0 extension provided to allow loggers to be injected into your classes automatically. It is a port from the Ninject 1.0 integrated logging component.
+Ninject.Extensions.Logging is a Ninject extension provided to allow loggers to be injected into your classes automatically. It is a port from the Ninject 1.0 integrated logging component.
 
 Currently, three logging frameworks are supported:
 
