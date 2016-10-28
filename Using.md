@@ -23,7 +23,7 @@ public class PublicPropertyLoggerClass
 
 # Request a logger yourself
 ```c#
-ILoggerFactory loggerFactory = kernel.Get&lt;ILoggerFactory&gt;();
+ILoggerFactory loggerFactory = kernel.Get<ILoggerFactory>();
 ILogger logger = loggerFactory.GetCurrentClassLogger();
 ILogger logger = loggerFactory.GetLogger( MethodBase.GetCurrentMethod().DeclaringType );
 ILogger logger = loggerFactory.GetLogger( GetType() );
@@ -39,7 +39,7 @@ public abstract class CommonTests : ILoggingTestContext
     {
         using ( var kernel = CreateKernel() )
         {
-            var loggerClass = kernel.Get&lt;PublicPropertyLoggerClass&gt;();
+            var loggerClass = kernel.Get<PublicPropertyLoggerClass>();
             Assert.NotNull( loggerClass.Logger );
             Assert.Equal( typeof (PublicPropertyLoggerClass), loggerClass.Logger.Type );
             Assert.Equal( LoggerType, loggerClass.Logger.GetType() );
@@ -51,7 +51,7 @@ public abstract class CommonTests : ILoggingTestContext
     {
         using ( var kernel = CreateKernel() )
         {
-            var loggerClass = kernel.Get&lt;NonPublicPropertyLoggerClass&gt;();
+            var loggerClass = kernel.Get<NonPublicPropertyLoggerClass>();
             Assert.Null( loggerClass.Logger );
         }
     }
@@ -61,7 +61,7 @@ public abstract class CommonTests : ILoggingTestContext
     {
         using ( var kernel = CreateKernel() )
         {
-            var loggerClass = kernel.Get&lt;CtorPropertyLoggerClass&gt;();
+            var loggerClass = kernel.Get<CtorPropertyLoggerClass>();
             Assert.NotNull( loggerClass.Logger );
             Assert.Equal( typeof (CtorPropertyLoggerClass), loggerClass.Logger.Type );
             Assert.Equal( LoggerType, loggerClass.Logger.GetType() );
