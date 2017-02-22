@@ -1,6 +1,8 @@
 When using the logging extension, you can have the logger injected in a number of ways
 # Injected through the constructor
 ```c#
+using Ninject.Extensions.Logging;
+
 public class CtorPropertyLoggerClass
 {
     public CtorPropertyLoggerClass( ILogger logger )
